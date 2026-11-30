@@ -1,6 +1,5 @@
 package fr.cours.troc.item;
 
-import fr.cours.troc.user.User;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;

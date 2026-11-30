@@ -1,9 +1,7 @@
 package fr.cours.troc.item;
 
-import fr.cours.troc.user.UserRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
