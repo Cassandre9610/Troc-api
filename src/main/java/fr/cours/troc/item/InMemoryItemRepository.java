@@ -1,16 +1,31 @@
 package fr.cours.troc.item;
 
+import fr.cours.troc.user.User;
 import org.springframework.stereotype.Repository;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class InMemoryItemRepository implements ItemRepository{
-    @Override
-    public void save() {
 
+    private final Map<Long, Item> items = new HashMap<>();
+    private final AtomicLong nextId = new AtomicLong(1);
+
+    @Override
+    public Item save(Item item) {
+        if (item.getId() == null) {
+            item.setId(nextId.getAndIncrement()); // renvoie la valeur, pui l'augmente de 1
+        }
+        items.put(item.getId(), item);
+        return item;
     }
 
     @Override
-    public void findAll() {
-
+    public List<Item> findAll() {
+        return new ArrayList<>(items.values());
     }
 }

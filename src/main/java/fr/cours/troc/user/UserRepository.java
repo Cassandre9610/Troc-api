@@ -1,8 +1,10 @@
 package fr.cours.troc.user;
 
+import java.util.List;
+
 public interface UserRepository {
 
-    public void save();
-    public void findAll();
-    public void findById();
+    public User save(User user);
+    public List<User> findAll();
+    public User findById(Long id);
 }

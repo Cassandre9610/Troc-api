@@ -2,20 +2,34 @@ package fr.cours.troc.user;
 
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+
 @Repository
 public class InMemoryUserRepository implements UserRepository{
-    @Override
-    public void save() {
 
+    private final Map<Long, User> users = new HashMap<>();
+    private final AtomicLong nextId = new AtomicLong(1);
+
+    @Override
+    public User save(User user) {
+        if (user.getId() == null) {
+            user.setId(nextId.getAndIncrement()); // renvoie la valeur, pui l'augmente de 1
+        }
+        users.put(user.getId(), user);
+        return user;
     }
 
     @Override
-    public void findAll() {
-
+    public List<User> findAll() {
+        return new ArrayList<>(users.values());
     }
 
     @Override
-    public void findById() {
-
+    public User findById(Long id) {
+        return users.get(id);
     }
 }

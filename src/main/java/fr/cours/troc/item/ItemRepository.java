@@ -1,6 +1,8 @@
 package fr.cours.troc.item;
 
+import java.util.List;
+
 public interface ItemRepository {
-    public void save();
-    public void findAll();
+    public Item save(Item item);
+    public List<Item> findAll();
 }

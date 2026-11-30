@@ -1,6 +1,10 @@
 package fr.cours.troc.item;
 
+import fr.cours.troc.user.UserRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class ItemService {
@@ -10,7 +14,11 @@ public class ItemService {
         this.items = items;
     }
 
-    public void create(){
+    public Item create(Item item){
+        return items.save(item);
+    }
 
+    public List<Item> findAll() {
+        return items.findAll();
     }
 }
